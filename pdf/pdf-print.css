@@ -1,0 +1,143 @@
+@font-face {
+	font-family: "Cascadia Code";
+	src: url("pdf/CascadiaCode.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Noto Serif";
+	src: url("pdf/NotoSerif.ttf");
+}
+
+* {
+	text-align: justify;
+}
+
+html {
+	font-size: 100%;
+}
+
+body {
+	line-height: 24px;
+	margin: 0;
+}
+
+h1 {
+	font-size: 17pt;
+	font-weight: 600;
+	padding: 6px 0 3px;
+}
+
+h2, h3, h4, h5, h6 {
+	padding: 0;
+}
+
+h2 {
+	font-size: 14pt;
+	font-weight: 500;
+}
+
+h3 {
+	font-size: 13pt;
+	font-weight: 400;
+}
+
+h4 {
+	font-size: 12pt;
+}
+
+h5 {
+	font-size: 11pt;
+}
+
+h6 {
+	font-size: 10pt;
+	text-transform: uppercase;
+}
+
+h1, h2, h3, h4, h5, h6, p, li, a, table th, table td {
+	font-family: "Noto Serif", serif;
+}
+
+p {
+	font-size: 11px;
+	margin: 6px 0 3px;
+}
+
+blockquote {
+	margin: 6px 0 12px;
+	padding-left: 6px;
+	padding-right: 12px;
+	border-left: 4px solid gainsboro;
+	font-style: italic;
+}
+
+ul, ol {
+	margin: 0;
+	margin-left: 12px;
+	padding: 0 15px 6px;
+}
+
+pre {
+	padding: 6px;
+}
+
+pre code {
+	white-space: pre-wrap;
+}
+
+code {
+	font-family: "Cascadia Code";
+	font-size: 10px;
+	font-weight: 300;
+	text-align: initial;
+	background-color: whitesmoke;
+	padding: 2px 5px;
+	border: 1px solid gainsboro;
+	border-radius: 3px;
+	break-inside: avoid;
+	word-wrap: normal;
+	white-space: nowrap;
+	color: #a31515;
+	line-height: 18px;
+}
+
+.page-break {
+	page-break-after: always;
+}
+
+img {
+	max-width: 100%;
+	margin: 12px 0;
+}
+
+table {
+	border-spacing: 0;
+	border-collapse: collapse;
+	width: 100%;
+	overflow: auto;
+}
+
+table th, table td {
+	font-size: 11px;
+	padding: 6px 12px;
+	border: 1px solid gainsboro;
+	text-align: initial;
+}
+
+table th {
+	font-weight: 600;
+}
+
+table tr {
+	background-color: white;
+	border-top: 1px solid gainsboro;
+	page-break-inside: avoid;
+}
+
+table tr:nth-child(odd) td {
+	background-color: whitesmoke;
+}
+
+table tr:nth-child(odd) code {
+	background-color: white;
+}

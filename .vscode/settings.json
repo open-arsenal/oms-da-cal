@@ -1,0 +1,5 @@
+{
+	"files.readonlyInclude": {
+		"go.sum": true,
+	}
+}

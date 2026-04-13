@@ -1,0 +1,248 @@
+{{ UCINamespace() -> "https://www.vdl.afrl.af.mil/programs/oam" }}
+{{ typeExtensions := [:] }}
+{{# schema.typeDefinitions() }}
+	{{# ComplexType.isInstance(.) && ComplexType.xsAnyType() != baseTypeDefinition() }}
+		{{# @Null }}
+{{ ls = typeExtensions.get(baseTypeDefinition()); (ls == null ? (ls = []; typeExtensions.put(baseTypeDefinition(), ls); ls) : ls).add(.) }}
+		{{/ @Null }}
+	{{/ ComplexType.isInstance(.) && ComplexType.xsAnyType() != baseTypeDefinition() }}
+{{/ schema.typeDefinitions() }}
+{{ IsChoice(m) -> Compositor.CHOICE == m.?compositor() || (p = m.?particles().?peekLast(); Compositor.CHOICE == p.?term().?compositor()) }}
+{{ FacetsOf(type) ->
+	ComplexType.isInstance(type) ? null :
+	SimpleType.isInstance(type) ? type.facets() :
+	(~:< 'Cannot get facets of non-type definition: ' + (. ?? 'null'))
+}}
+{{ Enumeration() -> FacetsOf() #< f -> Enumeration.isInstance(f) ? (#^ f) : null }}
+{{ Pattern() -> FacetsOf() #< f -> Pattern.isInstance(f) ? (#^ f) : null }}
+{{ EscapePattern() -> value() #> v ->
+	(s = v.replaceAll("\\\\", "\\\\\\\\").replaceAll("\\r", "\\\\r").replaceAll("\\n", "\\\\n");
+	m = (~/(((\[[^]]+\])|(\([^)]+\)))\{(\d{1,3}|1000),)(\d{4,})\}/).matcher(s);
+	m.find() ? m.group(1) + (m.group(2) == '1000' ? '1000' : '') + '}' : s)
+}}
+{{ MinLength() -> FacetsOf() #< f -> MinLength.isInstance(f) ? (#^ f) : null }}
+{{ MaxLength() -> FacetsOf() #< f -> MaxLength.isInstance(f) ? (#^ f) : null }}
+{{ Length() -> FacetsOf() #< f -> Length.isInstance(f) ? (#^ f) : null }}
+{{ MaxInclusive() -> FacetsOf() #< f -> MaxInclusive.isInstance(f) ? (#^ f) : null }}
+{{ MaxExclusive() -> FacetsOf() #< f -> MaxExclusive.isInstance(f) ? (#^ f) : null }}
+{{ MinInclusive() -> FacetsOf() #< f -> MinInclusive.isInstance(f) ? (#^ f) : null }}
+{{ MinExclusive() -> FacetsOf() #< f -> MinExclusive.isInstance(f) ? (#^ f) : null }}
+{{ FractionDigits() -> FacetsOf() #< f -> FractionDigits.isInstance(f) ? (#^ f) : null }}
+{{ PrimitiveToType() ->
+	m = [SimpleType.xsDecimal(): 'number',
+		SimpleType.xsFloat(): 'number',
+		SimpleType.xsDouble(): 'number',
+		SimpleType.xsBoolean(): 'boolean'];
+	Descendant.check(SimpleType.xsInteger(), .) ? 'integer' : m[primitiveTypeDefinition()] ?: 'string'
+}}
+{{ SpecialSimpleBases() -> { SimpleType.xsDateTime(), SimpleType.xsDuration(), SimpleType.xsHexBinary() } }}
+{{ Description() -> Annotations.toString(.).replaceAll("\\\\", "\\\\\\\\").replaceAll("\\r", "\\\\r").replaceAll("\\n", "\\\\n").replaceAll("\\t", "\\\\t").replaceAll("\"", "\\\\\\\"") }}
+{{ ElementParticles() -> ModelGroup.isInstance(particles()?.getFirst()?.term()) ? particles().getLast().term().particles() : particles() }}
+{{# @File(outputDir + '/schema.json') }}
+{
+	"$schema": "http://json-schema.org/draft-07/schema",
+	"$comment": "{{ s = ""; schema.annotations() #< a -> (a.userInformation() #? u -> u.getOwnerDocument().getDocumentURI().endsWith(schemaFile.toString().replace("\\", "/")) #< u -> s = s + u.getTextContent().trim().replaceAll("\\n", "\\\\n").replaceAll("\\t", "\\\\t") + "\\n\\n"); s }}This file was automatically generated. DO NOT EDIT.\nschema: {{ schemaFile.getName() }}\nversion: {{ schemaVersion }}\nsha256: {{ sha256 }}",
+	"$id": "{{ UCINamespace() }}/{{ schemaVersion }}",
+	"title": "Universal Command and Control Interface {{ schemaVersion }}",
+	"type": "object",
+	"properties": {
+	{{# schema.elementDeclarations() }}
+		"{{ name() }}": {
+		{{# Description() }}
+			"description": "{{.}}",
+		{{/ Description() }}
+			"$ref": "#/definitions/{{ typeDefinition().name() }}"
+		}{{# .hasNext }},{{/}}
+	{{/ schema.elementDeclarations() }}
+	},
+	"additionalProperties": false,
+	"minProperties": 1,
+	"maxProperties": 1,
+	"definitions": {
+	{{# schema.typeDefinitions() }}
+		{{# ComplexType.isInstance(.) }}
+			{{# typeExtensions.containsKey(.) }}
+		"{{ name() }}-Descendants{{^ isAbstract() }}OrSelf{{/}}": {
+			"oneOf": [
+				{{^ isAbstract() }}
+				{ "$ref": "#/definitions/{{ name() }}" },
+				{{/ isAbstract() }}
+				{{# typeExtensions[.] }}
+				{
+					"allOf": [
+						{ "$ref": "#/definitions/{{ name() }}" },
+						{
+							"type": "object",
+							"properties": {
+								"$type": { "const": "{{ name() }}" }
+							},
+							"required": [ "$type" ]
+						}
+					]
+				}{{# .hasNext }},{{/}}
+				{{/ typeExtensions[.] }}
+			]
+		},
+			{{/ typeExtensions.containsKey(.) }}
+		"{{ name() }}": {
+			{{# Description() }}
+			"description": "{{.}}",
+			{{/ Description() }}
+			{{# contentType().particle()?.term() }}
+				{{# IsChoice() }}
+					{{< ElementType }}
+{ {{# typeDefinition().targetNamespace() == "http://www.w3.org/2001/XMLSchema" }}{{# SpecialSimpleBases().contains(typeDefinition()) }}"$ref": "#/definitions/xs:{{ typeDefinition().name() }}"{{^}}"type": "{{ PrimitiveToType(typeDefinition()) }}"{{/}}{{^}}"$ref": "#/definitions/{{ typeDefinition().name() }}{{# typeExtensions.containsKey(typeDefinition()) }}-Descendants{{^ typeDefinition().isAbstract() }}OrSelf{{/}}{{/}}"{{/}} }{{/ ElementType }}
+			"oneOf": [
+					{{# ElementParticles() }}
+				{
+					"properties": {
+						{{# maxOccurs().intValue() > 1 }}
+						"{{ term().name() }}": {
+							"type": "array",
+							{{# maxOccurs().toString() != "unbounded" }}
+							"maxItems": {{ maxOccurs() }},
+							{{/ maxOccurs().toString() != "unbounded" }}
+							"minItems": {{ minOccurs() }},
+							"items": {{> ElementType(term()) }}
+						}
+						{{^^ maxOccurs().intValue() > 1 }}
+						"{{ term().name() }}": {{> ElementType(term()) }}
+						{{/ maxOccurs().intValue() > 1 }}
+					},
+					"required": [ "{{ term().name() }}" ]
+				}{{# .hasNext }},{{/}}
+					{{/ ElementParticles() }}
+			]
+				{{^^ IsChoice() }}
+					{{# ..\contentType() == ..\baseTypeDefinition().contentType() }}
+			"$ref": "#/definitions/{{ ..\baseTypeDefinition().name() }}"
+					{{^^ ..\contentType() == ..\baseTypeDefinition().contentType() }}
+						{{# ComplexType.xsAnyType() == ..\baseTypeDefinition() }}
+			"type": "object",
+			"properties": {
+							{{< Properties }}
+								{{# maxOccurs().intValue() > 1 }}
+"{{ term().name() }}": {
+	"type": "array",
+									{{^ maxOccurs().toString() == "unbounded" }}
+	"maxItems": {{ maxOccurs() }},
+									{{/ maxOccurs().toString() == "unbounded" }}
+	"minItems": {{ minOccurs() }},
+	"items": {{> ElementType(term()) }}
+}{{# .hasNext }},{{/}}
+								{{^^ maxOccurs().intValue() > 1 }}
+"{{ term().name() }}": {{> ElementType(term()) }}{{# .hasNext }},{{/}}
+								{{/ maxOccurs().intValue() > 1 }}
+							{{/ Properties }}
+							{{# ElementParticles() }}
+				{{> Properties }}
+							{{/ ElementParticles() }}
+			}{{# ElementParticles() #? p -> p.minOccurs().intValue() != 0 }}{{# .isFirst }},
+			"required": [ {{/}}"{{ term().name() }}"{{# .hasNext }}, {{^}} ]{{/}}{{/}}
+						{{^^ ComplexType.xsAnyType() == ..\baseTypeDefinition() }}
+			"allOf": [
+				{ "$ref": "#/definitions/{{ ..\baseTypeDefinition().name() }}" },
+				{
+					"type": "object",
+					"properties": {
+							{{# ElementParticles() }}
+						{{> Properties }}
+							{{/ ElementParticles() }}
+					}{{# ElementParticles() #? p -> p.minOccurs().intValue() != 0 }}{{# .isFirst }},
+					"required": [ {{/}}"{{ term().name() }}"{{# .hasNext }}, {{^}} ]{{/}}{{/}}
+				}
+			]
+						{{/ ComplexType.xsAnyType() == ..\baseTypeDefinition() }}
+					{{/ ..\contentType() == ..\baseTypeDefinition().contentType() }}
+				{{/ IsChoice() }}
+			{{^^ contentType().particle()?.term() }}
+			"type": "object"
+			{{/ contentType().particle()?.term() }}
+		},
+		{{/ ComplexType.isInstance(.) }}
+	{{/ schema.typeDefinitions() }}
+		"xs:dateTime": {
+			"type": "string",
+			"pattern": "^-?([1-9]\\d{3,}|0\\d{3})-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T(([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(\\.\\d+)?|(24:00:00(\\.0+)?))(Z|[-+]((0\\d|1[0-3]):[0-5]\\d|14:00))?$"
+		},
+		"xs:duration": {
+			"type": "string",
+			"pattern": "^-?P(((\\d+Y(\\d+M)?(\\d+D)?|(\\d+M)(\\d+D)?|(\\d+D))(T((\\d+H)(\\d+M)?(\\d+(\\.\\d+)?S)?|(\\d+M)(\\d+(\\.\\d+)?S)?|(\\d+(\\.\\d+)?S)))?)|(T((\\d+H)(\\d+M)?(\\d+(\\.\\d+)?S)?|(\\d+M)(\\d+(\\.\\d+)?S)?|(\\d+(\\.\\d+)?S))))$"
+		},
+		"xs:hexBinary": {
+			"type": "string",
+			"pattern": "^([0-9a-fA-F]{2})*$"
+		},
+	{{# schema.typeDefinitions() }}
+		{{# SimpleType.isInstance(.) }}
+		"{{ name() }}": {
+			{{# Description() }}
+			"description": "{{.}}",
+			{{/ Description() }}
+			{{# targetNamespace() == UCINamespace() && name() == "UniversallyUniqueIdentifierType" }}
+			"type": "string",
+			"pattern": "^(0{8}(-0{4}){3}-0{12})|([a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[1-5][a-fA-F0-9]{3}-[89abAB][a-fA-F0-9]{3}-[a-fA-F0-9]{12})$"
+		},
+			{{^^ targetNamespace() == UCINamespace() && name() == "UniversallyUniqueIdentifierType" }}
+				{{< Restrictions }}
+{{# Enumeration() }}
+"enum": [ {{# value() }}"{{.}}"{{# .hasNext }}, {{/}}{{/}} ]
+{{^^ Enumeration() }}
+	{{# Pattern() }}
+		{{# value().size() > 1 }}
+"allOf": [
+			{{# EscapePattern() }}
+	{
+		"pattern": "^{{.}}$"
+	}{{# .hasNext }},{{/}}
+			{{/ EscapePattern() }}
+],
+		{{^^ value().size() > 1 }}
+			{{# EscapePattern() }}
+"pattern": "^{{.}}$",
+			{{/ EscapePattern() }}
+		{{/ value().size() > 1 }}
+	{{/ Pattern() }}
+	{{# MinLength() ?? Length() }}
+"minLength": {{ value() }},
+	{{/ MinLength() ?? Length() }}
+	{{# MaxLength() ?? Length() }}
+"maxLength": {{ value() }},
+	{{/ MaxLength() ?? Length() }}
+	{{# MaxInclusive() }}
+"maximum": {{ value() }},
+	{{/ MaxInclusive() }}
+	{{# MaxExclusive() }}
+"exclusiveMaximum": {{ value() }},
+	{{/ MaxExclusive() }}
+	{{# MinInclusive() }}
+"minimum": {{ value() }},
+	{{/ MinInclusive() }}
+	{{# MinExclusive() }}
+"exclusiveMinimum": {{ value() }},
+	{{/ MinExclusive() }}
+	{{# PrimitiveToType() != 'integer' }}
+		{{# FractionDigits() }}
+"multipleOf": {{ 1.0 / ~@'Math'.pow(10.0, value().doubleValue()) }},
+		{{/ FractionDigits() }}
+	{{/ PrimitiveToType() != 'integer' }}
+"type": "{{ PrimitiveToType() }}"
+{{/ Enumeration() }}
+				{{/ Restrictions }}
+				{{# SpecialSimpleBases().contains(baseTypeDefinition()) }}
+			"allOf": [
+				{ "$ref": "#/definitions/xs:{{ baseTypeDefinition().name() }}" },
+				{
+					{{> Restrictions }}
+				}
+			]
+				{{^^ SpecialSimpleBases().contains(baseTypeDefinition()) }}
+			{{> Restrictions}}
+				{{/ SpecialSimpleBases().contains(baseTypeDefinition()) }}
+		}{{# .hasNext }},{{/}}
+			{{/}}
+		{{/ SimpleType.isInstance(.) }}
+	{{/ schema.typeDefinitions() }}
+	}
+}
+{{/ @File}}

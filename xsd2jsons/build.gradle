@@ -1,0 +1,52 @@
+plugins {
+	id 'application'
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'com.github.horseshoe:horseshoe:2.+'
+	implementation 'io.github.xs-parser:xs-parser:3.+'
+}
+
+compileJava {
+	options.compilerArgs.addAll(['-source', '8', '-target', '8'])
+}
+
+jar {
+	def projectManifest = [
+		'Built-By': System.getProperty('user.name'),
+		'Build-Date': java.time.format.DateTimeFormatter.ofPattern('yyyy-MM-dd HH:mm:ss').format(Instant.now().atZone(ZoneOffset.UTC)),
+		'Implementation-Vendor': '76th Software Engineering Group (76 SWEG)',
+		'Sealed': true
+	]
+	manifest {
+		attributes projectManifest
+	}
+}
+
+application {
+	mainClass = 'Runner'
+}
+
+distributions {
+	main {
+		contents {
+			from 'README.md'
+			from '../LICENSE.md'
+		}
+	}
+}
+
+run {
+	def schemaFile = file(project.properties["schema"])
+	inputs.dir("${schemaFile}/..")
+	inputs.file("${projectDir}/src/main/resources/schema.json.U")
+
+	def outputDir = "${projectDir}/.."
+	outputs.file("${outputDir}/schema.json")
+
+	args = [schemaFile, "${outputDir}/schema.json"]
+}

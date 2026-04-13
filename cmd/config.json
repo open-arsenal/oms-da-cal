@@ -1,0 +1,192 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema",
+	"type": "object",
+	"properties": {
+		"max_connections": {
+			"description": "The maximum number of supported concurrent websocket connections",
+			"type": "integer",
+			"maximum": 4294967295,
+			"minimum": 1
+		},
+		"platform": {
+			"description": "The descriptor of the OMS Platform of the CAL Server",
+			"$ref": "#/definitions/platform"
+		},
+		"schema": {
+			"description": "The OMS Schema of the CAL Server",
+			"$ref": "#/definitions/schema"
+		}
+	},
+	"additionalProperties": false,
+	"definitions": {
+		"uuid-str": {
+			"type": "string",
+			"pattern": "^(0{8}(-0{4}){3}-0{12})|([a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[1-5][a-fA-F0-9]{3}-[89abAB][a-fA-F0-9]{3}-[a-fA-F0-9]{12})$"
+		},
+		"uuid5": {
+			"type": "object",
+			"properties": {
+				"namespace": {
+					"description": "The namespace of the version 5 UUID",
+					"type": "string",
+					"minLength": 1
+				},
+				"name": {
+					"description": "The name of the version 5 UUID",
+					"type": "string",
+					"minLength": 1
+				}
+			},
+			"additionalProperties": false,
+			"required": [ "name" ]
+		},
+		"uuid": {
+			"oneOf": [
+				{ "$ref": "#/definitions/uuid-str" },
+				{ "$ref": "#/definitions/uuid5" }
+			]
+		},
+		"ns-id": {
+			"anyOf": [
+				{
+					"type": "object",
+					"properties": {
+						"namespace": {
+							"description": "The namespace of the version 5 UUID",
+							"type": "string",
+							"minLength": 1
+						}
+					},
+					"additionalProperties": false
+				},
+				{ "$ref": "#/definitions/uuid-str" }
+			]
+		},
+		"sys-id": {
+			"oneOf": [
+				{ "$ref": "#/definitions/uuid-str" },
+				{
+					"type": "string",
+					"minLength": 1
+				}
+			]
+		},
+		"system": {
+			"anyOf": [
+				{
+					"type": "object",
+					"properties": {
+						"namespace": {
+							"description": "The namespace of the namespace ID of the System",
+							"$ref": "#/definitions/sys-id"
+						},
+						"name": {
+							"description": "The name of the namespace ID of the System",
+							"$ref": "#/definitions/sys-id"
+						}
+					},
+					"additionalProperties": false,
+					"required": [ "namespace", "name" ]
+				},
+				{ "$ref": "#/definitions/uuid-str" }
+			]
+		},
+		"service": {
+			"type": "object",
+			"properties": {
+				"system": {
+					"description": "The System of this Service",
+					"$ref": "#/definitions/system"
+				},
+				"subsystem": {
+					"description": "The Subsystem of this Service",
+					"$ref": "#/definitions/uuid"
+				},
+				"capabilities": {
+					"description": "The Capabilities of this Service",
+					"type": "object",
+					"patternProperties": {
+						".+": {
+							"description": "A Capability of this Service",
+							"$ref": "#/definitions/ns-id"
+						}
+					}
+				},
+				"components": {
+					"description": "The Components of this Service",
+					"type": "object",
+					"patternProperties": {
+						".+": {
+							"description": "A Component of this Service",
+							"$ref": "#/definitions/ns-id"
+						}
+					}
+				},
+				"topics": {
+					"description": "The mapped topics of this Service; topics not mapped by this object or a Platform topic must match the message name of the element",
+					"$ref": "#/definitions/topics"
+				}
+			},
+			"additionalProperties": false
+		},
+		"topics": {
+			"type": "object",
+			"patternProperties": {
+				".+": {
+					"type": "object",
+					"properties": {
+						"message": {
+							"description": "The message name that this topic accepts",
+							"type": "string",
+							"minLength": 1
+						},
+						"topic": {
+							"description": "The internal topic name",
+							"type": "string",
+							"pattern": "^[^.>*]+(\\.[^.>*]+)*$"
+						}
+					},
+					"required": [ "message", "topic" ],
+					"additionalProperties": false
+				}
+			}
+		},
+		"platform": {
+			"type": "object",
+			"properties": {
+				"system": {
+					"description": "The namespace ID of the CAL Server",
+					"$ref": "#/definitions/system"
+				},
+				"services": {
+					"description": "The Services recognized by this CAL Server",
+					"minProperties": 1,
+					"patternProperties": {
+						".+": {
+							"description": "The Service identifier",
+							"$ref": "#/definitions/service"
+						}
+					},
+					"additionalProperties": false
+				},
+				"topics": {
+					"description": "The mapped topics of all Services of this Platform; topics not mapped by this object or a Service topic must match the message name of the element",
+					"$ref": "#/definitions/topics"
+				}
+			},
+			"required": [ "system", "services" ],
+			"additionalProperties": false
+		},
+		"schema": {
+			"minProperties": 1,
+			"patternProperties": {
+				".+": {
+					"description": "The Schema name to URL mapping",
+					"type": "string",
+					"minLength": 1
+				}
+			},
+			"additionalProperties": false
+		}
+	}
+}

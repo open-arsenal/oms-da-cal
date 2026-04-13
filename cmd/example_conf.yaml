@@ -1,0 +1,50 @@
+max_connections: 100
+platform:
+  system:
+    namespace: https://www.example.com
+    name: 123AB
+  services:
+    Service 1:
+      system: 5d2faaa2-eb11-11eb-9a03-0242ac130003
+      topics:
+        ServiceStatus:
+          message: ServiceStatus
+          topic: MyServiceStatus
+        OtherMessage:
+          message: OtherMessage
+          topic: MyOtherMessage
+    Service 2:
+      system:
+        namespace: https://www.example.com
+        name: 456CD
+      subsystem:
+        name: Subsystem 2
+    Service 3:
+      subsystem:
+        namespace: https://www.example.org
+        name: Subsystem 3
+    Service 4:
+      subsystem:
+        name: Subsystem 4
+    Service 5:
+      capabilities:
+        Capability 1: {}
+    Service 6:
+      components:
+        Component 2: {}
+    Service 7:
+      subsystem:
+        name: Subsystem 7
+      capabilities:
+        Capability 1: {}
+        Capability 2: {}
+      components:
+        Component 1: {}
+        Component 2:
+          namespace: https://www.example.com/123AB
+    Service 8: {}
+    Service 9:
+      components:
+        Component 1: fd48cfd4-7cf0-4d07-99dc-7293c0144b11
+schema:
+  '002.2': myschema.json
