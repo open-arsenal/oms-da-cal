@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/da-cal/da-cal/cmd"
-	"github.com/da-cal/da-cal/protocol"
 	"github.com/gorilla/websocket"
 	"github.com/nats-io/nats-server/v2/server"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/protocol"
 )
 
 const schText = `{ "$schema": "http://json-schema.org/draft-07/schema", "type": "object" }`

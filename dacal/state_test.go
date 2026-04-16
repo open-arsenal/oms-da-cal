@@ -3,8 +3,8 @@ package dacal
 import (
 	"testing"
 
-	"github.com/da-cal/da-cal/protocol"
-	"github.com/da-cal/da-cal/transport/natstransport"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/protocol"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/transport/natstransport"
 	"github.com/nats-io/nats.go"
 )
 

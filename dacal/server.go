@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/da-cal/da-cal/dacal/logger"
-	"github.com/da-cal/da-cal/protocol"
-	"github.com/da-cal/da-cal/transport"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/dacal/logger"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/protocol"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/transport"
 	"github.com/gorilla/websocket"
 	"github.com/nats-io/nats.go"
 	"github.com/santhosh-tekuri/jsonschema/v5"

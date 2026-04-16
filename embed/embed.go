@@ -7,10 +7,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/da-cal/da-cal/cmd"
-	"github.com/da-cal/da-cal/dacal"
-	"github.com/da-cal/da-cal/dacal/logger"
-	"github.com/da-cal/da-cal/transport/natstransport"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/dacal"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/dacal/logger"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/transport/natstransport"
 	"github.com/nats-io/nats-server/v2/server"
 	"github.com/nats-io/nats.go"
 )

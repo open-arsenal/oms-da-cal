@@ -4,8 +4,8 @@ import (
 	"context"
 	"sync"
 
-	"github.com/da-cal/da-cal/protocol"
-	"github.com/da-cal/da-cal/transport"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/protocol"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/transport"
 )
 
 type State struct {

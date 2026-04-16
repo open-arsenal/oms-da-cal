@@ -5,10 +5,10 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/da-cal/da-cal/cmd"
-	"github.com/da-cal/da-cal/dacal"
-	"github.com/da-cal/da-cal/transport/natstransport"
 	"github.com/nats-io/nats.go"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/dacal"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/transport/natstransport"
 )
 
 var Nats string

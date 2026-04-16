@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/da-cal/da-cal/transport/natstransport"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/transport/natstransport"
 	"github.com/nats-io/nats-server/v2/server"
 	"github.com/nats-io/nats.go"
 )

@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/da-cal/da-cal/dacal/logger"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/dacal/logger"
 )
 
 type testReady struct {

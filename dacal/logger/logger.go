@@ -7,7 +7,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/da-cal/da-cal/transport"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/transport"
 )
 
 const (
