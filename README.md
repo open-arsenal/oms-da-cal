@@ -132,25 +132,25 @@ schema:
 ### Bash
 
 ```bash
-go build -ldflags "-extldflags '-static' -X github.com/da-cal/da-cal/cmd.BuildVer=`git describe --tag` -X github.com/da-cal/da-cal/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`"
+go build -ldflags "-extldflags '-static' -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=`git describe --tag` -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`"
 ```
 
 ```bash
-env GOOS=linux GOARCH=amd64 go build -ldflags "-extldflags '-static' -X github.com/da-cal/da-cal/cmd.BuildVer=`git describe --tag` -X github.com/da-cal/da-cal/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`" -o ./release/da-cal-`git describe --tag`.linux-amd64
-env GOOS=linux GOARCH=arm64 go build -ldflags "-extldflags '-static' -X github.com/da-cal/da-cal/cmd.BuildVer=`git describe --tag` -X github.com/da-cal/da-cal/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`" -o ./release/da-cal-`git describe --tag`.linux-arm64
-env GOOS=windows GOARCH=amd64 go build -ldflags "-extldflags '-static' -X github.com/da-cal/da-cal/cmd.BuildVer=`git describe --tag` -X github.com/da-cal/da-cal/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`" -o ./release/da-cal-`git describe --tag`.windows-amd64.exe
+env GOOS=linux GOARCH=amd64 go build -ldflags "-extldflags '-static' -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=`git describe --tag` -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`" -o ./release/da-cal-`git describe --tag`.linux-amd64
+env GOOS=linux GOARCH=arm64 go build -ldflags "-extldflags '-static' -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=`git describe --tag` -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`" -o ./release/da-cal-`git describe --tag`.linux-arm64
+env GOOS=windows GOARCH=amd64 go build -ldflags "-extldflags '-static' -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=`git describe --tag` -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`" -o ./release/da-cal-`git describe --tag`.windows-amd64.exe
 ```
 
 ### PowerShell
 
 ```powershell
-go build -ldflags "-X github.com/da-cal/da-cal/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X github.com/da-cal/da-cal/cmd.BuildVer=$((git describe --tag).Trim())"
+go build -ldflags "-X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=$((git describe --tag).Trim())"
 ```
 
 ```powershell
-$env:GOOS="windows"; $env:GOARCH="amd64"; go build -trimpath -ldflags "-s -X github.com/da-cal/da-cal/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X github.com/da-cal/da-cal/cmd.BuildVer=$((git describe --tag).Trim())" -o "da-cal-$(if ((git describe --tag).Trim() -match '^v([0-9]+\.[0-9]+\.[0-9]+).*$') { $Matches[1] }).windows-amd64.exe"
-$env:GOOS="linux"; $env:GOARCH="amd64"; go build -trimpath -ldflags "-s -X github.com/da-cal/da-cal/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X github.com/da-cal/da-cal/cmd.BuildVer=$((git describe --tag).Trim())" -o "da-cal-$(if ((git describe --tag).Trim() -match '^v([0-9]+\.[0-9]+\.[0-9]+).*$') { $Matches[1] }).linux-amd64"
-$env:GOOS="linux"; $env:GOARCH="arm64"; go build -trimpath -ldflags "-s -X github.com/da-cal/da-cal/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X github.com/da-cal/da-cal/cmd.BuildVer=$((git describe --tag).Trim())" -o "da-cal-$(if ((git describe --tag).Trim() -match '^v([0-9]+\.[0-9]+\.[0-9]+).*$') { $Matches[1] }).linux-arm64"
+$env:GOOS="windows"; $env:GOARCH="amd64"; go build -trimpath -ldflags "-s -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=$((git describe --tag).Trim())" -o "da-cal-$(if ((git describe --tag).Trim() -match '^v([0-9]+\.[0-9]+\.[0-9]+).*$') { $Matches[1] }).windows-amd64.exe"
+$env:GOOS="linux"; $env:GOARCH="amd64"; go build -trimpath -ldflags "-s -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=$((git describe --tag).Trim())" -o "da-cal-$(if ((git describe --tag).Trim() -match '^v([0-9]+\.[0-9]+\.[0-9]+).*$') { $Matches[1] }).linux-amd64"
+$env:GOOS="linux"; $env:GOARCH="arm64"; go build -trimpath -ldflags "-s -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=$((git describe --tag).Trim())" -o "da-cal-$(if ((git describe --tag).Trim() -match '^v([0-9]+\.[0-9]+\.[0-9]+).*$') { $Matches[1] }).linux-arm64"
 ```
 
 ## Embedded NATS
@@ -158,25 +158,25 @@ $env:GOOS="linux"; $env:GOARCH="arm64"; go build -trimpath -ldflags "-s -X githu
 ### Bash
 
 ```bash
-go build -ldflags "-extldflags '-static' -X github.com/da-cal/da-cal/cmd.BuildVer=`git describe --tag` -X github.com/da-cal/da-cal/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`" "embed/embed.go"
+go build -ldflags "-extldflags '-static' -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=`git describe --tag` -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`" "embed/embed.go"
 ```
 
 ```bash
-env GOOS=linux GOARCH=amd64 go build -ldflags "-extldflags '-static' -X github.com/da-cal/da-cal/cmd.BuildVer=`git describe --tag` -X github.com/da-cal/da-cal/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`" -o ./release/da-cal-`git describe --tag`.linux-amd64 "embed/embed.go"
-env GOOS=linux GOARCH=arm64 go build -ldflags "-extldflags '-static' -X github.com/da-cal/da-cal/cmd.BuildVer=`git describe --tag` -X github.com/da-cal/da-cal/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`" -o ./release/da-cal-`git describe --tag`.linux-arm64 "embed/embed.go"
-env GOOS=windows GOARCH=amd64 go build -ldflags "-extldflags '-static' -X github.com/da-cal/da-cal/cmd.BuildVer=`git describe --tag` -X github.com/da-cal/da-cal/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`" -o ./release/da-cal-`git describe --tag`.windows-amd64.exe "embed/embed.go"
+env GOOS=linux GOARCH=amd64 go build -ldflags "-extldflags '-static' -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=`git describe --tag` -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`" -o ./release/da-cal-`git describe --tag`.linux-amd64 "embed/embed.go"
+env GOOS=linux GOARCH=arm64 go build -ldflags "-extldflags '-static' -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=`git describe --tag` -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`" -o ./release/da-cal-`git describe --tag`.linux-arm64 "embed/embed.go"
+env GOOS=windows GOARCH=amd64 go build -ldflags "-extldflags '-static' -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=`git describe --tag` -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=`date -u +'%Y-%m-%dT%TZ'`" -o ./release/da-cal-`git describe --tag`.windows-amd64.exe "embed/embed.go"
 ```
 
 ### PowerShell
 
 ```powershell
-go build -ldflags "-X github.com/da-cal/da-cal/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X github.com/da-cal/da-cal/cmd.BuildVer=$((git describe --tag).Trim())" "embed/embed.go"
+go build -ldflags "-X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=$((git describe --tag).Trim())" "embed/embed.go"
 ```
 
 ```powershell
-$env:GOOS="windows"; $env:GOARCH="amd64"; go build -trimpath -ldflags "-s -X github.com/da-cal/da-cal/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X github.com/da-cal/da-cal/cmd.BuildVer=$((git describe --tag).Trim())" -o "da-cal-$(if ((git describe --tag).Trim() -match '^v([0-9]+\.[0-9]+\.[0-9]+).*$') { $Matches[1] }).windows-amd64.exe" "embed/embed.go"
-$env:GOOS="linux"; $env:GOARCH="amd64"; go build -trimpath -ldflags "-s -X github.com/da-cal/da-cal/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X github.com/da-cal/da-cal/cmd.BuildVer=$((git describe --tag).Trim())" -o "da-cal-$(if ((git describe --tag).Trim() -match '^v([0-9]+\.[0-9]+\.[0-9]+).*$') { $Matches[1] }).linux-amd64" "embed/embed.go"
-$env:GOOS="linux"; $env:GOARCH="arm64"; go build -trimpath -ldflags "-s -X github.com/da-cal/da-cal/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X github.com/da-cal/da-cal/cmd.BuildVer=$((git describe --tag).Trim())" -o "da-cal-$(if ((git describe --tag).Trim() -match '^v([0-9]+\.[0-9]+\.[0-9]+).*$') { $Matches[1] }).linux-arm64" "embed/embed.go"
+$env:GOOS="windows"; $env:GOARCH="amd64"; go build -trimpath -ldflags "-s -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=$((git describe --tag).Trim())" -o "da-cal-$(if ((git describe --tag).Trim() -match '^v([0-9]+\.[0-9]+\.[0-9]+).*$') { $Matches[1] }).windows-amd64.exe" "embed/embed.go"
+$env:GOOS="linux"; $env:GOARCH="amd64"; go build -trimpath -ldflags "-s -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=$((git describe --tag).Trim())" -o "da-cal-$(if ((git describe --tag).Trim() -match '^v([0-9]+\.[0-9]+\.[0-9]+).*$') { $Matches[1] }).linux-amd64" "embed/embed.go"
+$env:GOOS="linux"; $env:GOARCH="arm64"; go build -trimpath -ldflags "-s -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildDate=$((Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")) -X gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd.BuildVer=$((git describe --tag).Trim())" -o "da-cal-$(if ((git describe --tag).Trim() -match '^v([0-9]+\.[0-9]+\.[0-9]+).*$') { $Matches[1] }).linux-arm64" "embed/embed.go"
 ```
 
 ## README

@@ -18,9 +18,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/da-cal/da-cal/dacal"
-	"github.com/da-cal/da-cal/protocol"
-	"github.com/da-cal/da-cal/transport/natstransport"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/dacal"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/protocol"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/transport/natstransport"
 	"github.com/gorilla/websocket"
 	"github.com/nats-io/nats-server/v2/server"
 	"github.com/santhosh-tekuri/jsonschema/v5"

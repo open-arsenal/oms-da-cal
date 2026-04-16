@@ -11,7 +11,7 @@ import (
 	"net/url"
 	"regexp"
 
-	"github.com/da-cal/da-cal/dacal/logger"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/dacal/logger"
 )
 
 const (

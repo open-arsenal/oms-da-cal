@@ -7,8 +7,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/da-cal/da-cal/dacal"
-	"github.com/da-cal/da-cal/protocol"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/dacal"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/protocol"
 	"github.com/santhosh-tekuri/jsonschema/v5"
 	_ "github.com/santhosh-tekuri/jsonschema/v5/httploader"
 	"gopkg.in/yaml.v3"

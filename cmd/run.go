@@ -7,8 +7,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/da-cal/da-cal/dacal"
-	"github.com/da-cal/da-cal/dacal/logger"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/dacal"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/dacal/logger"
 )
 
 const (

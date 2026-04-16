@@ -7,7 +7,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/da-cal/da-cal/cmd"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/cmd"
 )
 
 const schText = `{ "$schema": "http://json-schema.org/draft-07/schema", "type": "object" }`

@@ -1,7 +1,7 @@
 package natstransport
 
 import (
-	"github.com/da-cal/da-cal/transport"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/transport"
 	"github.com/nats-io/nats.go"
 )
 

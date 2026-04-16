@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/da-cal/da-cal/dacal"
-	"github.com/da-cal/da-cal/protocol"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/dacal"
+	"gitlab.com/AirForceSoftwareDirectorate/DA-CAL/protocol"
 	"github.com/santhosh-tekuri/jsonschema/v5"
 	"gopkg.in/yaml.v3"
 )
